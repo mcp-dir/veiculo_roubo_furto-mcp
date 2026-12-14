@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mcp-dir/veiculo_roubo_furto-mcp",
+  "title": "Roubo e Furto de Veículo",
+  "description": "Checks whether a vehicle has an active or past theft record from the plate or chassis, with date, ci",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/mcp-dir/veiculo_roubo_furto-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.mcp.ai/p_veiculo_roubo_furto"
+    }
+  ]
+}

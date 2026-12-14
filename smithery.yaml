@@ -1,0 +1,33 @@
+# Smithery configuration for Roubo e Furto de Veículo
+# Schema: https://smithery.ai/docs/build/project-config
+# Remote HTTP MCP — server hosted at https://api.mcp.ai/p_veiculo_roubo_furto
+
+name: veiculo_roubo_furto-mcp
+displayName: "Roubo e Furto de Veículo"
+description: >
+  Verifica se há registro ativo ou histórico de roubo ou furto para um veículo a partir da placa ou do chassi, com data, município e situação da ocorrência. Hospedado pela plataforma, sem credenciais, pague por consulta com crédito pré-pago.
+
+version: 0.1.0
+license: MIT
+homepage: https://github.com/mcp-dir/veiculo_roubo_furto-mcp
+repository: https://github.com/mcp-dir/veiculo_roubo_furto-mcp
+
+tags:
+  - veiculo_roubo_furto
+  - brazil
+  - horizontal
+  - read-only
+
+# Remote HTTP MCP — sem startCommand local (servidor já hospedado)
+startCommand:
+  type: http
+  url: https://api.mcp.ai/p_veiculo_roubo_furto
+
+auth:
+  type: oauth2
+  resourceMetadataUrl: https://api.mcp.ai/p_veiculo_roubo_furto/.well-known/oauth-protected-resource
+  fallback:
+    type: agent-auth
+    description: >
+      Para clientes sem OAuth 2.1. O agente expõe uma tool authenticate(token).
+      Usuário gera o JWT em https://app.mcp.ai/agent-auth e cola no chat.
